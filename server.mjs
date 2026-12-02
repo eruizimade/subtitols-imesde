@@ -28,6 +28,7 @@ import { WebSocketServer, WebSocket } from 'ws';
 import { createNative, listDevices } from './nadiu.mjs';
 import { createPrompter } from './prompter.mjs';
 import { createLink } from './enllac.mjs';
+import { posaIcona } from './icona.mjs';
 
 const DIR = path.dirname(fileURLToPath(import.meta.url));
 // DATA_DIR: on viuen .env, guio.json i sessions/. Per defecte, aquesta carpeta (com sempre); l'app
@@ -1105,6 +1106,8 @@ server.listen(PORT, () => {
   console.log(`\nSubtítols en directe\n  Captura:  http://localhost:${PORT}/captura\n  Pantalla: http://localhost:${PORT}/pantalla`);
   for (const u of lanUrls()) console.log(`  Xarxa:    ${u}/pantalla`);
   console.log(`\n  Transcripció: segons el mode triat al panell · Traducció: ${TRANSLATE_MODEL}\n`);
+
+  try { posaIcona({ dataDir: DATA_DIR }); } catch {} // la icona nova, també a les apps ja instal·lades
 });
 // Xarxa de seguretat: un error inesperat es mostra al panell però NO atura el servidor en ple acte
 process.on('uncaughtException', (e) => { try { pushError('error intern', e); } catch { console.error(e); } });
